@@ -1,0 +1,54 @@
+<?xml version="1.0" encoding="utf-8"?>
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:aapt="http://schemas.android.com/aapt"
+    android:width="108dp"
+    android:height="108dp"
+    android:viewportWidth="108"
+    android:viewportHeight="108">
+    <!-- Outer diamond prism base -->
+    <path
+        android:pathData="M54,26 L78,54 L54,82 L30,54 Z"
+        android:strokeWidth="1.5"
+        android:strokeColor="#66ffffff">
+        <aapt:attr name="android:fillColor">
+            <gradient
+                android:startX="30"
+                android:startY="26"
+                android:endX="78"
+                android:endY="82"
+                android:type="linear">
+                <item android:offset="0.0" android:color="#cc2dd4bf" />
+                <item android:offset="0.5" android:color="#dd059669" />
+                <item android:offset="1.0" android:color="#ee047857" />
+            </gradient>
+        </aapt:attr>
+    </path>
+    <!-- Facet top specular reflection -->
+    <path
+        android:pathData="M54,26 L78,54 L54,50 Z"
+        android:fillColor="#55ffffff" />
+    <path
+        android:pathData="M54,26 L30,54 L54,50 Z"
+        android:fillColor="#33ffffff" />
+    <!-- Center refractive core -->
+    <path
+        android:pathData="M54,38 L68,54 L54,70 L40,54 Z">
+        <aapt:attr name="android:fillColor">
+            <gradient
+                android:startX="40"
+                android:startY="38"
+                android:endX="68"
+                android:endY="70"
+                android:type="linear">
+                <item android:offset="0.0" android:color="#fff0fdf4" />
+                <item android:offset="1.0" android:color="#8868dba9" />
+            </gradient>
+        </aapt:attr>
+    </path>
+    <!-- Liquid aurora wave accent line -->
+    <path
+        android:pathData="M34,54 Q54,42 74,54"
+        android:strokeWidth="2.5"
+        android:strokeColor="#f8fafc"
+        android:strokeLineCap="round" />
+</vector>

@@ -1,0 +1,6 @@
+{
+  "name": "Liquid Aurora",
+  "description": "Neo-banking and wealth management platform with fluid glassmorphism design, real-time analytics, and secure transfers",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
