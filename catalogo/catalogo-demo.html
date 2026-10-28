@@ -1,0 +1,564 @@
+<title>Catálogo NotebooksStore</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:opsz,wght@6..96,500;6..96,600&family=Manrope:wght@400;500;600;700&family=JetBrains+Mono:wght@500&display=swap">
+<style>
+/* Layout: banda de marca arriba, barra de filtros fija, rejilla de fichas de producto, ficha completa en ventana. */
+/* Colores PROVISIONALES: se reemplazan por los HEX oficiales de NotebooksStore. */
+:root {
+  --bg: #F3F5F8;
+  --surface: #FFFFFF;
+  --ink: #121826;
+  --muted: #5A6476;
+  --line: #DCE1E9;
+  --brand: #0F2340;        /* color principal de la marca */
+  --brand-ink: #F2F4F8;    /* texto sobre el color principal */
+  --accent: #A97C2F;       /* color de acento */
+  --ph: #E8ECF3;           /* fondo de foto pendiente */
+  --ph-ink: #7A8BA8;
+  --ok: #1E7A4C;  --ok-bg: #E2F3EA;
+  --low: #9A5B00; --low-bg: #FBEFD9;
+  --ord: #2F5597; --ord-bg: #E3EBF8;
+  --shadow: 0 1px 2px rgb(15 35 64 / .06), 0 8px 24px -12px rgb(15 35 64 / .18);
+
+  --f-display: "Bodoni Moda", "Didot", "Bodoni 72", Georgia, serif;
+  --f-body: "Manrope", "Segoe UI", system-ui, sans-serif;
+  --f-code: "JetBrains Mono", ui-monospace, "SFMono-Regular", Menlo, monospace;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #0C1119; --surface: #141B26; --ink: #E7EBF2; --muted: #98A3B6; --line: #253043;
+    --brand: #0A1830; --brand-ink: #E9EDF5; --accent: #D6AE63;
+    --ph: #1B2433; --ph-ink: #6F7F9A;
+    --ok: #6FD3A0; --ok-bg: #12301F; --low: #F0C064; --low-bg: #33260C; --ord: #93B4EE; --ord-bg: #172645;
+    --shadow: 0 1px 2px rgb(0 0 0 / .3), 0 10px 28px -14px rgb(0 0 0 / .6);
+    color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #0C1119; --surface: #141B26; --ink: #E7EBF2; --muted: #98A3B6; --line: #253043;
+  --brand: #0A1830; --brand-ink: #E9EDF5; --accent: #D6AE63;
+  --ph: #1B2433; --ph-ink: #6F7F9A;
+  --ok: #6FD3A0; --ok-bg: #12301F; --low: #F0C064; --low-bg: #33260C; --ord: #93B4EE; --ord-bg: #172645;
+  --shadow: 0 1px 2px rgb(0 0 0 / .3), 0 10px 28px -14px rgb(0 0 0 / .6);
+  color-scheme: dark;
+}
+
+* { box-sizing: border-box; }
+body {
+  background: var(--bg);
+  color: var(--ink);
+  font-family: var(--f-body);
+  font-size: 15px;
+  line-height: 1.5;
+}
+body::before {
+  content: ""; position: fixed; inset: 0 0 auto; height: env(safe-area-inset-top, 0px);
+  z-index: 10; background: var(--surface);
+}
+.wrap {
+  max-width: 1200px; margin: 0 auto;
+  padding-left: max(16px, env(safe-area-inset-left, 0px));
+  padding-right: max(16px, env(safe-area-inset-right, 0px));
+}
+button, input, select { font: inherit; color: inherit; }
+:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+
+/* Banda de marca */
+.brand-band { background: var(--brand); color: var(--brand-ink); }
+.brand-band .wrap {
+  padding-block: 28px 24px;
+  display: flex; flex-wrap: wrap; gap: 16px 32px; align-items: flex-end; justify-content: space-between;
+}
+.logo {
+  font-family: var(--f-display); font-weight: 500; font-size: clamp(32px, 6vw, 48px);
+  line-height: 1; letter-spacing: -0.01em; margin: 0;
+}
+.logo span { color: var(--accent); font-style: italic; }
+.tagline { margin: 10px 0 0; font-size: 15px; opacity: .8; max-width: 46ch; }
+.edition {
+  display: grid; gap: 4px; text-align: right; font-size: 13px;
+}
+.edition .label { text-transform: uppercase; letter-spacing: .14em; font-size: 11px; opacity: .65; }
+.edition strong { font-family: var(--f-display); font-weight: 500; font-size: 20px; }
+.demo-note {
+  border-top: 1px solid rgb(255 255 255 / .12);
+}
+.demo-note .wrap {
+  padding-block: 10px; font-size: 13px; display: flex; gap: 8px; align-items: center;
+}
+.demo-note .wrap::before {
+  content: "Demo"; text-transform: uppercase; letter-spacing: .12em; font-size: 10px; font-weight: 700;
+  padding: 2px 8px; border-radius: 999px; background: var(--accent); color: var(--brand);
+}
+.demo-note p { margin: 0; opacity: .8; }
+
+/* Barra de filtros */
+.toolbar {
+  position: sticky; top: env(safe-area-inset-top, 0px); z-index: 5;
+  background: color-mix(in srgb, var(--surface) 94%, transparent);
+  backdrop-filter: blur(8px);
+  border-bottom: 1px solid var(--line);
+}
+.toolbar .wrap { padding-block: 14px; display: grid; gap: 12px; }
+.row { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; }
+.search {
+  flex: 1 1 280px; min-width: 0; position: relative;
+}
+.search svg { position: absolute; left: 12px; top: 50%; translate: 0 -50%; width: 18px; height: 18px; color: var(--muted); }
+.search input {
+  width: 100%; padding: 10px 12px 10px 38px; border: 1px solid var(--line); border-radius: 8px;
+  background: var(--bg);
+}
+.search input::placeholder { color: var(--muted); }
+select {
+  padding: 10px 12px; border: 1px solid var(--line); border-radius: 8px; background: var(--bg);
+  min-width: 0;
+}
+.switch { display: inline-flex; gap: 8px; align-items: center; font-size: 14px; cursor: pointer; user-select: none; }
+.switch input { appearance: none; width: 36px; height: 20px; border-radius: 999px; background: var(--line); position: relative; cursor: pointer; transition: background .15s; margin: 0; }
+.switch input::after { content: ""; position: absolute; top: 2px; left: 2px; width: 16px; height: 16px; border-radius: 50%; background: var(--surface); box-shadow: 0 1px 2px rgb(0 0 0 / .25); transition: translate .15s; }
+.switch input:checked { background: var(--brand); }
+:root[data-theme="dark"] .switch input:checked { background: var(--accent); }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .switch input:checked { background: var(--accent); } }
+.switch input:checked::after { translate: 16px 0; }
+
+.chips { display: flex; gap: 8px; overflow-x: auto; scrollbar-width: thin; padding-bottom: 2px; }
+.chip {
+  flex: none; display: inline-flex; gap: 6px; align-items: center;
+  padding: 7px 14px; border-radius: 999px; border: 1px solid var(--line); background: var(--surface);
+  cursor: pointer; font-size: 14px; font-weight: 500; white-space: nowrap;
+}
+.chip:hover { border-color: var(--muted); }
+.chip .n { font-size: 12px; color: var(--muted); font-variant-numeric: tabular-nums; }
+.chip[aria-pressed="true"] { background: var(--ink); color: var(--surface); border-color: var(--ink); }
+.chip[aria-pressed="true"] .n { color: inherit; opacity: .7; }
+
+/* Resultados */
+main .wrap { padding-block: 24px 48px; }
+.results-head { display: flex; flex-wrap: wrap; gap: 4px 16px; align-items: baseline; justify-content: space-between; margin-bottom: 18px; }
+.results-head h2 { font-family: var(--f-display); font-weight: 500; font-size: 28px; margin: 0; text-wrap: balance; }
+.results-head p { margin: 0; color: var(--muted); font-size: 14px; font-variant-numeric: tabular-nums; }
+
+.grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(250px, 1fr)); gap: 18px; }
+.card {
+  position: relative; display: flex; flex-direction: column; min-width: 0;
+  background: var(--surface); border: 1px solid var(--line); border-radius: 10px; overflow: hidden;
+  transition: border-color .15s, box-shadow .15s, translate .15s;
+}
+.card:hover { border-color: color-mix(in srgb, var(--accent) 55%, var(--line)); box-shadow: var(--shadow); translate: 0 -2px; }
+.ph {
+  aspect-ratio: 4 / 3; max-width: 100%; background: var(--ph); color: var(--ph-ink);
+  display: grid; place-items: center; align-content: center; gap: 6px; position: relative;
+}
+.ph svg { width: 42%; max-width: 120px; height: auto; }
+.ph small { font-size: 11px; text-transform: uppercase; letter-spacing: .12em; }
+.card .body { padding: 14px 16px 16px; display: flex; flex-direction: column; gap: 8px; flex: 1; }
+.meta { display: flex; justify-content: space-between; gap: 8px; font-size: 12px; color: var(--muted); }
+.meta .cat { text-transform: uppercase; letter-spacing: .1em; font-weight: 600; color: var(--accent); }
+.sku { font-family: var(--f-code); font-size: 11.5px; }
+.card h3 { margin: 0; font-size: 16px; line-height: 1.3; font-weight: 700; text-wrap: balance; }
+.compat { margin: 0; font-size: 13px; color: var(--muted); }
+.specs { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 6px; }
+.specs li { font-size: 12px; padding: 2px 8px; border-radius: 4px; background: var(--bg); border: 1px solid var(--line); font-variant-numeric: tabular-nums; }
+.foot { margin-top: auto; padding-top: 10px; border-top: 1px solid var(--line); display: flex; justify-content: space-between; align-items: center; gap: 8px; }
+.price { font-family: var(--f-display); font-weight: 600; font-size: 22px; font-variant-numeric: tabular-nums; }
+.price.ask { font-family: var(--f-body); font-size: 13px; font-weight: 600; color: var(--muted); }
+.stock { font-size: 12px; font-weight: 600; padding: 3px 9px; border-radius: 999px; white-space: nowrap; }
+.stock.ok { color: var(--ok); background: var(--ok-bg); }
+.stock.low { color: var(--low); background: var(--low-bg); }
+.stock.order { color: var(--ord); background: var(--ord-bg); }
+.open { background: none; border: 0; padding: 0; font-size: 13px; font-weight: 600; color: var(--ink); cursor: pointer; text-align: left; text-decoration: underline; text-underline-offset: 3px; text-decoration-color: var(--accent); }
+.open::after { content: ""; position: absolute; inset: 0; }
+
+.empty { text-align: center; padding: 48px 16px; color: var(--muted); border: 1px dashed var(--line); border-radius: 10px; }
+.empty strong { display: block; color: var(--ink); font-size: 17px; margin-bottom: 4px; }
+.empty button { margin-top: 12px; }
+
+/* Ficha de producto */
+dialog {
+  width: min(760px, calc(100vw - 32px)); max-height: calc(100dvh - 32px); padding: 0;
+  border: 1px solid var(--line); border-radius: 12px; background: var(--surface); color: var(--ink);
+  box-shadow: 0 30px 80px -20px rgb(0 0 0 / .45);
+}
+dialog::backdrop { background: rgb(10 18 32 / .55); }
+.sheet { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); }
+.sheet .ph { aspect-ratio: auto; min-height: 100%; }
+.sheet .ph svg { width: 55%; }
+.sheet .info { padding: 24px; display: grid; gap: 14px; align-content: start; min-width: 0; }
+.sheet h3 { font-family: var(--f-display); font-weight: 500; font-size: 26px; line-height: 1.15; margin: 0; text-wrap: balance; }
+.close {
+  position: absolute; top: 10px; right: 10px; width: 36px; height: 36px; border-radius: 50%;
+  border: 1px solid var(--line); background: var(--surface); cursor: pointer; font-size: 20px; line-height: 1;
+}
+table { width: 100%; border-collapse: collapse; font-size: 14px; }
+th, td { text-align: left; padding: 7px 0; border-bottom: 1px solid var(--line); vertical-align: top; }
+th { font-weight: 500; color: var(--muted); width: 42%; padding-right: 12px; }
+td { font-variant-numeric: tabular-nums; }
+.price-row { display: flex; justify-content: space-between; align-items: center; gap: 12px; }
+.msg-label { font-size: 12px; text-transform: uppercase; letter-spacing: .1em; color: var(--muted); font-weight: 600; }
+textarea {
+  width: 100%; min-height: 96px; resize: vertical; padding: 10px; border-radius: 8px;
+  border: 1px solid var(--line); background: var(--bg); color: var(--ink); font: 13px/1.45 var(--f-body);
+}
+.actions { display: flex; flex-wrap: wrap; gap: 8px; }
+.btn {
+  display: inline-flex; align-items: center; gap: 8px; justify-content: center;
+  padding: 10px 16px; border-radius: 8px; border: 1px solid var(--line); background: var(--surface);
+  font-weight: 600; font-size: 14px; cursor: pointer; text-decoration: none; color: var(--ink);
+}
+.btn.primary { background: var(--brand); color: var(--brand-ink); border-color: var(--brand); }
+.btn svg { width: 18px; height: 18px; }
+
+footer { border-top: 1px solid var(--line); background: var(--surface); }
+footer .wrap { padding-block: 28px; display: flex; flex-wrap: wrap; gap: 16px 40px; justify-content: space-between; font-size: 14px; color: var(--muted); }
+footer .logo { font-size: 24px; color: var(--ink); }
+footer dl { margin: 0; display: grid; grid-template-columns: auto auto; gap: 4px 16px; }
+footer dt { font-weight: 600; color: var(--ink); }
+footer dd { margin: 0; }
+
+@media (max-width: 640px) {
+  .sheet { grid-template-columns: 1fr; }
+  .sheet .ph { aspect-ratio: 16 / 9; min-height: 0; }
+  .sheet .ph svg { width: 30%; }
+  .edition { text-align: left; }
+  .grid { grid-template-columns: 1fr 1fr; gap: 12px; }
+  .card .body { padding: 12px; }
+  .specs li:nth-child(n+3) { display: none; }
+  .price { font-size: 19px; }
+  .foot { flex-wrap: wrap; }
+}
+@media (max-width: 400px) {
+  .grid { grid-template-columns: 1fr; }
+}
+@media (prefers-reduced-motion: reduce) {
+  * { transition: none !important; }
+}
+</style>
+
+<header class="brand-band">
+  <div class="wrap">
+    <div>
+      <p class="logo">Notebooks<span>Store</span></p>
+      <p class="tagline">Accesorios y repuestos para laptop: teclados, cargadores, baterías, pantallas, memorias y discos.</p>
+    </div>
+    <div class="edition">
+      <span class="label">Catálogo · Octubre 2026</span>
+      <strong id="total-line">—</strong>
+    </div>
+  </div>
+  <div class="demo-note">
+    <div class="wrap"><p>Versión de muestra: los productos, precios y fotos son de ejemplo.</p></div>
+  </div>
+</header>
+
+<nav class="toolbar" aria-label="Filtros del catálogo">
+  <div class="wrap">
+    <div class="row">
+      <label class="search">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+        <input id="q" type="search" placeholder="Buscar por modelo, código o especificación (ej. HT03XL, 65W, DDR4)" aria-label="Buscar productos">
+      </label>
+      <select id="marca" aria-label="Filtrar por marca compatible">
+        <option value="todas">Todas las marcas</option>
+      </select>
+      <select id="orden" aria-label="Ordenar productos">
+        <option value="relevancia">Orden del catálogo</option>
+        <option value="precio-asc">Precio: menor a mayor</option>
+        <option value="precio-desc">Precio: mayor a menor</option>
+        <option value="nombre">Nombre A–Z</option>
+      </select>
+      <label class="switch"><input id="precios" type="checkbox" checked> Mostrar precios</label>
+    </div>
+    <div class="chips" id="chips" role="group" aria-label="Categorías"></div>
+  </div>
+</nav>
+
+<main>
+  <div class="wrap">
+    <div class="results-head">
+      <h2 id="res-title">Todos los productos</h2>
+      <p id="res-count"></p>
+    </div>
+    <div class="grid" id="grid"></div>
+    <div class="empty" id="empty" hidden>
+      <strong>No encontramos productos con esos filtros</strong>
+      Prueba con otro modelo o código, o quita los filtros.
+      <div><button class="btn" id="reset" type="button">Quitar filtros</button></div>
+    </div>
+  </div>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div>
+      <p class="logo">Notebooks<span>Store</span></p>
+      <p>Repuestos y accesorios para laptop.</p>
+    </div>
+    <dl>
+      <dt>WhatsApp</dt><dd>Número pendiente</dd>
+      <dt>Dirección</dt><dd>Pendiente</dd>
+      <dt>Horario</dt><dd>Pendiente</dd>
+    </dl>
+  </div>
+</footer>
+
+<dialog id="ficha" aria-labelledby="f-title">
+  <button class="close" id="f-close" type="button" aria-label="Cerrar ficha">×</button>
+  <div class="sheet">
+    <div class="ph" id="f-ph"></div>
+    <div class="info">
+      <div class="meta"><span class="cat" id="f-cat"></span><span class="sku" id="f-sku"></span></div>
+      <h3 id="f-title"></h3>
+      <p class="compat" id="f-desc"></p>
+      <table><tbody id="f-specs"></tbody></table>
+      <div class="price-row"><span class="stock" id="f-stock"></span><span class="price" id="f-price"></span></div>
+      <label class="msg-label" for="f-msg">Mensaje para el cliente</label>
+      <textarea id="f-msg" readonly></textarea>
+      <div class="actions">
+        <a class="btn primary" id="f-wa" href="#" target="_blank" rel="noopener">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 21l1.7-5A8.5 8.5 0 1 1 8 19.4z"/></svg>
+          Enviar por WhatsApp
+        </a>
+        <button class="btn" id="f-copy" type="button">Copiar mensaje</button>
+      </div>
+    </div>
+  </div>
+</dialog>
+
+<script>
+const ICONS = {
+  teclados: '<rect x="6" y="18" width="52" height="28" rx="3"/><path d="M12 25h4M20 25h4M28 25h4M36 25h4M44 25h8M12 32h6M22 32h4M30 32h4M38 32h4M46 32h6M18 39h28"/>',
+  cargadores: '<rect x="8" y="22" width="28" height="20" rx="4"/><path d="M8 29H3M8 35H3M36 32h8c4 0 6 2 6 6v8"/><rect x="47" y="46" width="6" height="8" rx="1"/><path d="M16 32h12"/>',
+  baterias: '<rect x="6" y="20" width="48" height="24" rx="3"/><rect x="54" y="27" width="4" height="10" rx="1"/><path d="M14 28v8M22 28v8M30 28v8"/>',
+  pantallas: '<rect x="8" y="12" width="48" height="34" rx="2"/><rect x="13" y="17" width="38" height="24"/><path d="M28 46v6h8v-6"/>',
+  memorias: '<rect x="4" y="22" width="56" height="18" rx="1"/><path d="M10 40v4M16 40v4M22 40v4M28 40v4M36 40v4M42 40v4M48 40v4M54 40v4"/><rect x="10" y="27" width="8" height="8"/><rect x="22" y="27" width="8" height="8"/><rect x="34" y="27" width="8" height="8"/><rect x="46" y="27" width="8" height="8"/>',
+  almacenamiento: '<rect x="4" y="24" width="56" height="16" rx="2"/><rect x="12" y="28" width="12" height="8"/><rect x="28" y="28" width="10" height="8"/><circle cx="54" cy="32" r="2"/><path d="M4 28v8"/>',
+  ventiladores: '<circle cx="32" cy="32" r="22"/><circle cx="32" cy="32" r="5"/><path d="M32 27c0-8 6-12 12-10M37 32c8 0 12 6 10 12M32 37c0 8-6 12-12 10M27 32c-8 0-12-6-10-12"/>',
+  accesorios: '<rect x="8" y="26" width="20" height="12" rx="2"/><rect x="36" y="26" width="20" height="12" rx="2"/><path d="M28 32h8"/><circle cx="15" cy="32" r="2"/><circle cx="49" cy="32" r="2"/>'
+};
+
+const CATEGORIAS = [
+  { id: 'teclados', nombre: 'Teclados' },
+  { id: 'cargadores', nombre: 'Cargadores' },
+  { id: 'baterias', nombre: 'Baterías' },
+  { id: 'pantallas', nombre: 'Pantallas' },
+  { id: 'memorias', nombre: 'Memorias RAM' },
+  { id: 'almacenamiento', nombre: 'Discos y SSD' },
+  { id: 'ventiladores', nombre: 'Ventiladores' },
+  { id: 'accesorios', nombre: 'Accesorios' }
+];
+
+const STOCK = { ok: 'Disponible', low: 'Pocas unidades', order: 'Bajo pedido' };
+
+// Productos de ejemplo. Se reemplazan por la lista real de NotebooksStore.
+const PRODUCTOS = [
+  { cat: 'teclados', sku: 'TEC-HP-15CS', nombre: 'Teclado HP Pavilion 15-CS', marca: 'HP', compat: 'HP Pavilion 15-CS, 15-CW, 15-DA', precio: 28, stock: 'ok',
+    specs: [['Idioma', 'Español latino'], ['Iluminación', 'Retroiluminado'], ['Color', 'Negro'], ['Marco', 'Sin marco']] },
+  { cat: 'teclados', sku: 'TEC-LN-330', nombre: 'Teclado Lenovo IdeaPad 330-15', marca: 'Lenovo', compat: 'IdeaPad 330-15IKB, 330-15AST, 320-15', precio: 22, stock: 'ok',
+    specs: [['Idioma', 'Español latino'], ['Iluminación', 'Sin luz'], ['Color', 'Negro'], ['Marco', 'Sin marco']] },
+  { cat: 'teclados', sku: 'TEC-DL-3541', nombre: 'Teclado Dell Inspiron 15 3000', marca: 'Dell', compat: 'Inspiron 3541, 3542, 3543, 5547', precio: 20, stock: 'low',
+    specs: [['Idioma', 'Español latino'], ['Iluminación', 'Sin luz'], ['Color', 'Negro'], ['Marco', 'Sin marco']] },
+  { cat: 'teclados', sku: 'TEC-AS-X515', nombre: 'Teclado Asus VivoBook X515', marca: 'Asus', compat: 'VivoBook X515EA, X515JA, X515MA', precio: 24, stock: 'order',
+    specs: [['Idioma', 'Español latino'], ['Iluminación', 'Sin luz'], ['Color', 'Gris oscuro'], ['Marco', 'Sin marco']] },
+
+  { cat: 'cargadores', sku: 'CAR-DL-65W45', nombre: 'Cargador Dell 65W punta delgada', marca: 'Dell', compat: 'Inspiron, Vostro y Latitude con punta 4.5 × 3.0 mm', precio: 25, stock: 'ok',
+    specs: [['Potencia', '65 W'], ['Salida', '19.5 V · 3.34 A'], ['Punta', '4.5 × 3.0 mm'], ['Cable', 'Incluye cable de poder']] },
+  { cat: 'cargadores', sku: 'CAR-HP-65W45', nombre: 'Cargador HP 65W punta azul', marca: 'HP', compat: 'HP 240/250 G6–G8, Pavilion 15, ProBook 440', precio: 24, stock: 'ok',
+    specs: [['Potencia', '65 W'], ['Salida', '19.5 V · 3.33 A'], ['Punta', '4.5 × 3.0 mm (azul)'], ['Cable', 'Incluye cable de poder']] },
+  { cat: 'cargadores', sku: 'CAR-LN-65C', nombre: 'Cargador Lenovo 65W USB-C', marca: 'Lenovo', compat: 'ThinkPad, IdeaPad y Yoga con carga USB-C', precio: 30, stock: 'low',
+    specs: [['Potencia', '65 W'], ['Salida', '20 V · 3.25 A'], ['Conector', 'USB-C PD'], ['Cable', 'Integrado']] },
+  { cat: 'cargadores', sku: 'CAR-LN-90R', nombre: 'Cargador Lenovo 90W punta rectangular', marca: 'Lenovo', compat: 'ThinkPad T440–T480, IdeaPad 320, Legion Y520', precio: 32, stock: 'ok',
+    specs: [['Potencia', '90 W'], ['Salida', '20 V · 4.5 A'], ['Punta', 'Rectangular (Slim Tip)'], ['Cable', 'Incluye cable de poder']] },
+  { cat: 'cargadores', sku: 'CAR-UNI-100C', nombre: 'Cargador universal USB-C 100W', marca: 'Universal', compat: 'Laptops, tablets y celulares con carga USB-C PD', precio: 45, stock: 'order',
+    specs: [['Potencia', '100 W'], ['Salida', '5–20 V · hasta 5 A'], ['Conector', '2 × USB-C, 1 × USB-A'], ['Tecnología', 'GaN']] },
+
+  { cat: 'baterias', sku: 'BAT-HP-HT03', nombre: 'Batería HP HT03XL', marca: 'HP', compat: 'HP 240 G7, 250 G7, 255 G7, 15-DA, 15-CS', precio: 38, stock: 'ok',
+    specs: [['Voltaje', '11.4 V'], ['Capacidad', '41.9 Wh'], ['Celdas', '3 celdas'], ['Tipo', 'Interna, Li-ion']] },
+  { cat: 'baterias', sku: 'BAT-DL-WDX0R', nombre: 'Batería Dell WDX0R', marca: 'Dell', compat: 'Inspiron 15 5565, 5567, 5568; 13 5368', precio: 42, stock: 'low',
+    specs: [['Voltaje', '11.4 V'], ['Capacidad', '42 Wh'], ['Celdas', '3 celdas'], ['Tipo', 'Interna, Li-ion']] },
+  { cat: 'baterias', sku: 'BAT-LN-L16M2', nombre: 'Batería Lenovo L16M2PB1', marca: 'Lenovo', compat: 'IdeaPad 320-15, 320-14, 330-15', precio: 34, stock: 'ok',
+    specs: [['Voltaje', '7.6 V'], ['Capacidad', '30 Wh'], ['Celdas', '2 celdas'], ['Tipo', 'Interna, Li-ion']] },
+  { cat: 'baterias', sku: 'BAT-AS-A32K55', nombre: 'Batería Asus A32-K55', marca: 'Asus', compat: 'Asus K55, X55, A55, U57, X45', precio: 30, stock: 'order',
+    specs: [['Voltaje', '10.8 V'], ['Capacidad', '4400 mAh'], ['Celdas', '6 celdas'], ['Tipo', 'Externa, Li-ion']] },
+
+  { cat: 'pantallas', sku: 'PAN-156-FHD30', nombre: 'Pantalla 15.6" Full HD IPS slim', marca: 'Universal', compat: 'Laptops 15.6" con conector eDP de 30 pines', precio: 75, stock: 'ok',
+    specs: [['Tamaño', '15.6"'], ['Resolución', '1920 × 1080'], ['Panel', 'IPS · 60 Hz'], ['Conector', 'eDP 30 pines']] },
+  { cat: 'pantallas', sku: 'PAN-156-HD30', nombre: 'Pantalla 15.6" HD slim', marca: 'Universal', compat: 'Laptops 15.6" con conector eDP de 30 pines', precio: 55, stock: 'ok',
+    specs: [['Tamaño', '15.6"'], ['Resolución', '1366 × 768'], ['Panel', 'TN · 60 Hz'], ['Conector', 'eDP 30 pines']] },
+  { cat: 'pantallas', sku: 'PAN-140-FHD30', nombre: 'Pantalla 14" Full HD IPS slim', marca: 'Universal', compat: 'Laptops 14" con conector eDP de 30 pines', precio: 72, stock: 'low',
+    specs: [['Tamaño', '14.0"'], ['Resolución', '1920 × 1080'], ['Panel', 'IPS · 60 Hz'], ['Conector', 'eDP 30 pines']] },
+  { cat: 'pantallas', sku: 'PAN-156-144', nombre: 'Pantalla 15.6" Full HD 144 Hz', marca: 'Universal', compat: 'Laptops gamer 15.6" con conector eDP de 40 pines', precio: 110, stock: 'order',
+    specs: [['Tamaño', '15.6"'], ['Resolución', '1920 × 1080'], ['Panel', 'IPS · 144 Hz'], ['Conector', 'eDP 40 pines']] },
+
+  { cat: 'memorias', sku: 'RAM-D4-8-3200', nombre: 'Memoria RAM DDR4 8 GB 3200 MHz', marca: 'Universal', compat: 'Laptops con ranura SO-DIMM DDR4', precio: 22, stock: 'ok',
+    specs: [['Capacidad', '8 GB'], ['Tipo', 'DDR4 SO-DIMM'], ['Velocidad', '3200 MHz'], ['Voltaje', '1.2 V']] },
+  { cat: 'memorias', sku: 'RAM-D4-16-3200', nombre: 'Memoria RAM DDR4 16 GB 3200 MHz', marca: 'Universal', compat: 'Laptops con ranura SO-DIMM DDR4', precio: 40, stock: 'ok',
+    specs: [['Capacidad', '16 GB'], ['Tipo', 'DDR4 SO-DIMM'], ['Velocidad', '3200 MHz'], ['Voltaje', '1.2 V']] },
+  { cat: 'memorias', sku: 'RAM-D5-16-4800', nombre: 'Memoria RAM DDR5 16 GB 4800 MHz', marca: 'Universal', compat: 'Laptops con ranura SO-DIMM DDR5 (2022 en adelante)', precio: 52, stock: 'low',
+    specs: [['Capacidad', '16 GB'], ['Tipo', 'DDR5 SO-DIMM'], ['Velocidad', '4800 MHz'], ['Voltaje', '1.1 V']] },
+
+  { cat: 'almacenamiento', sku: 'SSD-SATA-480', nombre: 'SSD SATA 2.5" 480 GB', marca: 'Universal', compat: 'Reemplazo de disco duro 2.5" SATA', precio: 32, stock: 'ok',
+    specs: [['Capacidad', '480 GB'], ['Formato', '2.5" · 7 mm'], ['Interfaz', 'SATA III'], ['Lectura', 'Hasta 540 MB/s']] },
+  { cat: 'almacenamiento', sku: 'SSD-NVME-512', nombre: 'SSD NVMe M.2 512 GB', marca: 'Universal', compat: 'Laptops con ranura M.2 2280 NVMe', precio: 38, stock: 'ok',
+    specs: [['Capacidad', '512 GB'], ['Formato', 'M.2 2280'], ['Interfaz', 'PCIe 3.0 ×4'], ['Lectura', 'Hasta 2400 MB/s']] },
+  { cat: 'almacenamiento', sku: 'SSD-NVME-1TB', nombre: 'SSD NVMe M.2 1 TB Gen4', marca: 'Universal', compat: 'Laptops con ranura M.2 2280 NVMe', precio: 65, stock: 'low',
+    specs: [['Capacidad', '1 TB'], ['Formato', 'M.2 2280'], ['Interfaz', 'PCIe 4.0 ×4'], ['Lectura', 'Hasta 5000 MB/s']] },
+  { cat: 'almacenamiento', sku: 'HDD-25-1TB', nombre: 'Disco duro 2.5" 1 TB', marca: 'Universal', compat: 'Laptops con bahía 2.5" SATA', precio: 40, stock: 'order',
+    specs: [['Capacidad', '1 TB'], ['Formato', '2.5" · 7 mm'], ['Interfaz', 'SATA III'], ['Velocidad', '5400 rpm']] },
+
+  { cat: 'ventiladores', sku: 'VEN-HP-15DA', nombre: 'Ventilador HP 15-DA', marca: 'HP', compat: 'HP 15-DA, 15-DB, 250 G7, 255 G7', precio: 15, stock: 'ok',
+    specs: [['Voltaje', '5 V'], ['Conector', '4 pines'], ['Tipo', 'Ventilador CPU'], ['Incluye', 'Solo ventilador']] },
+  { cat: 'ventiladores', sku: 'VEN-LN-320', nombre: 'Ventilador Lenovo IdeaPad 320-15', marca: 'Lenovo', compat: 'IdeaPad 320-15, 320-15IKB, 330-15', precio: 14, stock: 'low',
+    specs: [['Voltaje', '5 V'], ['Conector', '4 pines'], ['Tipo', 'Ventilador CPU'], ['Incluye', 'Solo ventilador']] },
+
+  { cat: 'accesorios', sku: 'ACC-HP-BIS15BS', nombre: 'Bisagras HP 15-BS (par)', marca: 'HP', compat: 'HP 15-BS, 15-BW, 250 G6, 255 G6', precio: 16, stock: 'ok',
+    specs: [['Contenido', 'Izquierda y derecha'], ['Material', 'Acero'], ['Pantalla', 'Para panel no táctil'], ['Tornillos', 'No incluidos']] },
+  { cat: 'accesorios', sku: 'ACC-CADDY-95', nombre: 'Caddy para segundo disco 9.5 mm', marca: 'Universal', compat: 'Laptops con lector de DVD de 9.5 mm', precio: 9, stock: 'ok',
+    specs: [['Grosor', '9.5 mm'], ['Interfaz', 'SATA a SATA'], ['Admite', 'Disco o SSD 2.5"'], ['Incluye', 'Destornillador y tapa']] }
+];
+
+const $ = (s) => document.querySelector(s);
+const nombreCat = (id) => (CATEGORIAS.find((c) => c.id === id) || {}).nombre || 'Todos los productos';
+const norm = (s) => s.normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase();
+const dinero = (n) => '$' + n.toFixed(2);
+const icono = (cat) => `<svg viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${ICONS[cat]}</svg>`;
+const esc = (s) => s.replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+
+PRODUCTOS.forEach((p, i) => {
+  p.orden = i;
+  p.texto = norm([p.nombre, p.sku, p.compat, p.marca, nombreCat(p.cat), ...p.specs.flat()].join(' '));
+});
+
+const state = { cat: 'todos', q: '', marca: 'todas', orden: 'relevancia', precios: true };
+try { state.precios = localStorage.getItem('nbs-precios') !== '0'; } catch (e) {}
+$('#precios').checked = state.precios;
+
+const marcas = [...new Set(PRODUCTOS.map((p) => p.marca))].sort((a, b) => a === 'Universal' ? 1 : b === 'Universal' ? -1 : a.localeCompare(b));
+$('#marca').insertAdjacentHTML('beforeend', marcas.map((m) => `<option value="${m}">${m === 'Universal' ? 'Universal / genérico' : m}</option>`).join(''));
+$('#total-line').textContent = `${PRODUCTOS.length} productos · ${CATEGORIAS.length} categorías`;
+
+function filtrarBase() {
+  const q = norm(state.q.trim());
+  return PRODUCTOS.filter((p) =>
+    (state.marca === 'todas' || p.marca === state.marca) &&
+    (!q || q.split(/\s+/).every((t) => p.texto.includes(t))));
+}
+
+function render() {
+  const base = filtrarBase();
+  const chips = [{ id: 'todos', nombre: 'Todos' }, ...CATEGORIAS].map((c) => {
+    const n = c.id === 'todos' ? base.length : base.filter((p) => p.cat === c.id).length;
+    return `<button type="button" class="chip" data-cat="${c.id}" aria-pressed="${state.cat === c.id}">${c.nombre} <span class="n">${n}</span></button>`;
+  });
+  $('#chips').innerHTML = chips.join('');
+
+  let lista = base.filter((p) => state.cat === 'todos' || p.cat === state.cat);
+  const orden = {
+    'relevancia': (a, b) => a.orden - b.orden,
+    'precio-asc': (a, b) => a.precio - b.precio,
+    'precio-desc': (a, b) => b.precio - a.precio,
+    'nombre': (a, b) => a.nombre.localeCompare(b.nombre, 'es')
+  }[state.orden];
+  lista = lista.slice().sort(orden);
+
+  $('#res-title').textContent = state.cat === 'todos' ? 'Todos los productos' : nombreCat(state.cat);
+  $('#res-count').textContent = lista.length === 1 ? '1 producto' : `${lista.length} productos`;
+  $('#empty').hidden = lista.length > 0;
+
+  $('#grid').innerHTML = lista.map((p) => `
+    <article class="card">
+      <div class="ph">${icono(p.cat)}<small>Foto pendiente</small></div>
+      <div class="body">
+        <div class="meta"><span class="cat">${nombreCat(p.cat)}</span><span class="sku">${p.sku}</span></div>
+        <h3>${esc(p.nombre)}</h3>
+        <p class="compat">${esc(p.compat)}</p>
+        <ul class="specs">${p.specs.slice(0, 3).map((s) => `<li>${esc(s[1])}</li>`).join('')}</ul>
+        <div class="foot">
+          <span class="stock ${p.stock}">${STOCK[p.stock]}</span>
+          ${state.precios ? `<span class="price">${dinero(p.precio)}</span>` : '<span class="price ask">Consultar precio</span>'}
+        </div>
+        <button type="button" class="open" data-sku="${p.sku}">Ver ficha completa</button>
+      </div>
+    </article>`).join('');
+}
+
+function mensaje(p) {
+  const lineas = [
+    `Hola, te comparto este producto de NotebooksStore:`,
+    ``,
+    `*${p.nombre}*`,
+    `Código: ${p.sku}`,
+    `Compatible: ${p.compat}`,
+    ...p.specs.map((s) => `• ${s[0]}: ${s[1]}`),
+    `Disponibilidad: ${STOCK[p.stock]}`
+  ];
+  lineas.push(state.precios ? `Precio: ${dinero(p.precio)}` : `Precio: a consultar`);
+  return lineas.join('\n');
+}
+
+function abrirFicha(sku) {
+  const p = PRODUCTOS.find((x) => x.sku === sku);
+  if (!p) return;
+  $('#f-ph').innerHTML = `${icono(p.cat)}<small>Foto pendiente</small>`;
+  $('#f-cat').textContent = nombreCat(p.cat);
+  $('#f-sku').textContent = p.sku;
+  $('#f-title').textContent = p.nombre;
+  $('#f-desc').textContent = 'Compatible con: ' + p.compat;
+  $('#f-specs').innerHTML = [['Marca', p.marca], ...p.specs].map((s) => `<tr><th>${esc(s[0])}</th><td>${esc(s[1])}</td></tr>`).join('');
+  const st = $('#f-stock');
+  st.className = 'stock ' + p.stock;
+  st.textContent = STOCK[p.stock];
+  const pr = $('#f-price');
+  pr.className = state.precios ? 'price' : 'price ask';
+  pr.textContent = state.precios ? dinero(p.precio) : 'Consultar precio';
+  const msg = mensaje(p);
+  $('#f-msg').value = msg;
+  $('#f-wa').href = 'https://wa.me/?text=' + encodeURIComponent(msg);
+  $('#f-copy').textContent = 'Copiar mensaje';
+  $('#ficha').showModal();
+}
+
+function leerHash() {
+  const h = location.hash.slice(1);
+  state.cat = CATEGORIAS.some((c) => c.id === h) ? h : 'todos';
+  render();
+}
+
+$('#chips').addEventListener('click', (e) => {
+  const b = e.target.closest('.chip');
+  if (!b) return;
+  location.hash = b.dataset.cat;
+});
+window.addEventListener('hashchange', leerHash);
+$('#q').addEventListener('input', (e) => { state.q = e.target.value; render(); });
+$('#marca').addEventListener('change', (e) => { state.marca = e.target.value; render(); });
+$('#orden').addEventListener('change', (e) => { state.orden = e.target.value; render(); });
+$('#precios').addEventListener('change', (e) => {
+  state.precios = e.target.checked;
+  try { localStorage.setItem('nbs-precios', state.precios ? '1' : '0'); } catch (err) {}
+  render();
+});
+$('#reset').addEventListener('click', () => {
+  state.q = ''; state.marca = 'todas';
+  $('#q').value = ''; $('#marca').value = 'todas';
+  location.hash = 'todos';
+  render();
+});
+$('#grid').addEventListener('click', (e) => {
+  const b = e.target.closest('.open');
+  if (b) abrirFicha(b.dataset.sku);
+});
+$('#f-close').addEventListener('click', () => $('#ficha').close());
+$('#ficha').addEventListener('click', (e) => { if (e.target === e.currentTarget) $('#ficha').close(); });
+$('#f-copy').addEventListener('click', () => {
+  const btn = $('#f-copy');
+  const ta = $('#f-msg');
+  navigator.clipboard.writeText(ta.value)
+    .then(() => { btn.textContent = 'Copiado'; })
+    .catch(() => { ta.focus(); ta.select(); btn.textContent = 'Seleccionado: copia con Ctrl+C'; });
+});
+
+leerHash();
+</script>
