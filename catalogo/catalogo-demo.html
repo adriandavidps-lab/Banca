@@ -55,51 +55,62 @@ button, input, select { font: inherit; color: inherit; }
   text-transform: uppercase; letter-spacing: .01em; color: var(--navy);
 }
 
-/* Portada */
-.portada { position: relative; overflow: hidden; background: var(--white); border-bottom: 1px solid var(--line); }
-.portada .shape { position: absolute; pointer-events: none; }
-.portada .s1 {
-  inset: 0 auto auto 0; width: min(520px, 62%); height: 260px;
-  background: linear-gradient(115deg, var(--navy) 0%, #0B4A9A 45%, var(--cyan) 100%);
-  clip-path: polygon(0 0, 100% 0, 30% 100%, 0 100%);
+/* Portada: fondo azul tecnológico como el banner "Catálogo de productos", Chip a la izquierda señalando el texto. */
+.portada {
+  position: relative; overflow: hidden; color: var(--white);
+  background:
+    radial-gradient(ellipse 60% 70% at 78% 0%, rgb(0 136 255 / .55), transparent 70%),
+    radial-gradient(ellipse 45% 60% at 18% 100%, rgb(0 136 255 / .45), transparent 70%),
+    linear-gradient(135deg, #061C3D 0%, var(--navy) 45%, #0B4A9A 100%);
 }
-.portada .s2 {
-  inset: 0 auto auto 0; width: min(640px, 76%); height: 300px;
-  background: linear-gradient(115deg, rgb(59 130 246 / .35), rgb(0 136 255 / .1));
-  clip-path: polygon(0 0, 100% 0, 36% 100%, 0 100%);
+.portada .circuitos { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; color: #4FB3FF; opacity: .45; }
+.portada .rayo {
+  position: absolute; pointer-events: none; inset: -20% auto auto 38%; width: 34%; height: 140%;
+  background: linear-gradient(90deg, transparent, rgb(120 200 255 / .16), transparent);
+  transform: rotate(24deg);
 }
-.portada .s3 {
-  inset: auto 0 0 auto; width: min(560px, 66%); height: 240px;
-  background: linear-gradient(295deg, var(--navy) 0%, #0B4A9A 45%, var(--cyan) 100%);
-  clip-path: polygon(100% 0, 100% 100%, 0 100%, 70% 0);
-}
-.portada .s4 {
-  inset: auto 0 0 auto; width: min(680px, 80%); height: 280px;
-  background: linear-gradient(295deg, rgb(59 130 246 / .3), rgb(0 136 255 / .08));
-  clip-path: polygon(100% 0, 100% 100%, 0 100%, 64% 0);
-}
-.portada .dots {
-  inset: 24px 24px auto auto; width: 220px; height: 160px;
-  background-image: radial-gradient(rgb(0 136 255 / .28) 1.6px, transparent 1.8px);
-  background-size: 14px 14px;
-  mask-image: linear-gradient(225deg, #000 20%, transparent 75%);
-  -webkit-mask-image: linear-gradient(225deg, #000 20%, transparent 75%);
-}
-.portada .dots.b { inset: auto auto 24px 24px; mask-image: linear-gradient(45deg, #000 20%, transparent 75%); -webkit-mask-image: linear-gradient(45deg, #000 20%, transparent 75%); }
 .portada-in {
-  position: relative; padding-block: 72px 80px;
-  display: grid; justify-items: center; text-align: center; gap: 18px;
+  position: relative; padding-block: 48px 56px;
+  display: grid; gap: 18px 40px; align-items: center;
+  grid-template-columns: minmax(0, 4fr) minmax(0, 7fr);
+  grid-template-areas: "chip logo" "chip titulo" "chip lead" "chip benef" "chip cta";
 }
-.portada-in .logo { width: min(520px, 88%); height: auto; }
-.portada h1 { margin: 6px 0 0; font-size: clamp(22px, 4.2vw, 40px); line-height: 1.08; max-width: 18ch; text-wrap: balance; }
-.portada .lead { margin: 0; max-width: 52ch; font-size: clamp(15px, 2vw, 18px); color: var(--slate); text-wrap: balance; }
-.portada .lead strong { color: var(--navy); }
+.logo-card {
+  grid-area: logo; justify-self: start; width: fit-content; max-width: 100%;
+  background: var(--white); border-radius: 22px; padding: 14px 26px;
+  box-shadow: 0 0 0 1px rgb(255 255 255 / .5), 0 0 48px rgb(0 136 255 / .6);
+}
+.logo-card img { display: block; width: 380px; max-width: 100%; height: auto; }
+.chip-col { grid-area: chip; align-self: end; justify-self: center; position: relative; width: 100%; max-width: 330px; }
+.chip-col::after {
+  content: ""; position: absolute; left: 10%; right: 10%; bottom: -10px; height: 34px; border-radius: 50%;
+  background: radial-gradient(closest-side, rgb(0 170 255 / .7), transparent);
+}
+.chip-col img { position: relative; z-index: 1; display: block; width: 100%; height: auto; filter: drop-shadow(0 18px 24px rgb(0 0 0 / .35)); }
+.portada h1 { grid-area: titulo; margin: 0; color: var(--white); font-size: clamp(26px, 4.6vw, 50px); font-weight: 900; line-height: 1.02; text-wrap: balance; text-shadow: 0 4px 18px rgb(0 0 0 / .3); }
+.portada h1 span {
+  display: block; color: #33B4FF;
+  background: linear-gradient(90deg, #5CD0FF, var(--cyan)); -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent;
+}
+.portada .lead { grid-area: lead; margin: 0; max-width: 52ch; font-size: clamp(15px, 1.8vw, 18px); color: rgb(255 255 255 / .88); }
+.portada .lead strong { color: var(--white); }
+.beneficios { grid-area: benef; list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 12px 0; }
+.beneficios li {
+  display: flex; align-items: center; gap: 10px; padding-right: 18px; margin-right: 18px;
+  border-right: 1px solid rgb(255 255 255 / .25);
+  font-family: var(--f-display); font-stretch: 100%; font-weight: 700; font-size: 12.5px; line-height: 1.2;
+  text-transform: uppercase; letter-spacing: .04em; max-width: 13em;
+}
+.beneficios li:last-child { border-right: 0; margin-right: 0; padding-right: 0; }
+.b-ico { flex: none; width: 42px; height: 42px; border-radius: 50%; border: 2px solid #33B4FF; display: grid; place-items: center; box-shadow: 0 0 14px rgb(0 136 255 / .5); }
+.b-ico svg { width: 20px; height: 20px; }
 .btn-ver {
-  margin-top: 6px; display: inline-flex; align-items: center; gap: 10px;
-  padding: 12px 22px; border-radius: 999px; background: var(--navy); color: var(--white);
-  font-weight: 700; text-decoration: none; letter-spacing: .02em;
+  grid-area: cta; justify-self: start; display: inline-flex; align-items: center; gap: 10px;
+  padding: 12px 24px; border-radius: 999px; background: var(--white); color: var(--navy);
+  font-weight: 900; text-decoration: none; letter-spacing: .02em;
+  box-shadow: 0 0 24px rgb(0 136 255 / .5);
 }
-.btn-ver:hover { background: var(--celeste); }
+.btn-ver:hover { background: var(--cyan); color: var(--white); }
 .btn-ver svg { width: 16px; height: 16px; }
 .demo-note { background: var(--navy); color: var(--white); }
 .demo-note .wrap { padding-block: 8px; font-size: 13px; display: flex; gap: 10px; align-items: center; justify-content: center; text-align: center; }
@@ -135,7 +146,12 @@ select { padding: 10px 14px; border: 1.5px solid var(--line); border-radius: 999
 .chip[aria-pressed="true"] { background: var(--navy); color: var(--white); }
 .chip[aria-pressed="true"] .n { color: #9CCBFF; }
 
-/* Secciones */
+/* Secciones: fondo con trazos de circuito suaves */
+main {
+  background-color: var(--bg);
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='280' height='280' fill='none' stroke='%233B82F6' stroke-opacity='.13' stroke-width='1.5'%3E%3Cpath d='M0 40h70l20 20h70l20-20h100M160 60v50l20 20h100M30 280v-70l20-20h60l20-20M220 0v24l-20 20h-30M280 200h-60l-20 20v60M0 150h40l16 16v40'/%3E%3Cg fill='%233B82F6' fill-opacity='.18' stroke='none'%3E%3Ccircle cx='160' cy='110' r='4'/%3E%3Ccircle cx='130' cy='170' r='4'/%3E%3Ccircle cx='170' cy='44' r='4'/%3E%3Ccircle cx='200' cy='220' r='4'/%3E%3Ccircle cx='56' cy='206' r='4'/%3E%3C/g%3E%3C/svg%3E");
+  background-size: 280px 280px;
+}
 main .wrap { padding-block: 28px 56px; display: grid; gap: 40px; }
 .seccion { display: grid; gap: 16px; }
 .sec-head { display: flex; align-items: center; gap: 14px; }
@@ -255,10 +271,17 @@ td { font-variant-numeric: tabular-nums; color: var(--slate); }
 .btn svg { width: 18px; height: 18px; }
 #f-copytext { width: 100%; min-height: 90px; border-radius: 10px; border: 1px solid var(--line); padding: 10px; font: 13px/1.45 var(--f-body); color: var(--slate); background: var(--bg); }
 
-/* Pie */
+/* Pie: logo | croquis de ubicación | redes y contacto */
 footer { background: var(--surface); border-top: 1px solid var(--line); }
-footer .wrap { padding-block: 32px; display: flex; flex-wrap: wrap; gap: 24px 48px; align-items: center; justify-content: space-between; }
-footer .logo { width: 260px; max-width: 100%; height: auto; }
+.pie { padding-block: 36px; display: grid; gap: 28px 36px; align-items: center; grid-template-columns: minmax(0, 1fr) minmax(0, 1.35fr) minmax(0, 1fr); }
+.pie-logo { display: grid; gap: 10px; justify-items: start; }
+.pie-logo img { width: 260px; max-width: 100%; height: auto; }
+.pie-logo p { margin: 0; color: var(--muted); font-size: 14px; }
+.mapa { display: grid; gap: 10px; min-width: 0; }
+.mapa h3 { margin: 0; font-size: 16px; }
+.mapa svg { display: block; width: 100%; height: auto; border-radius: 16px; border: 1px solid var(--line); }
+.mapa .dir { margin: 0; font-weight: 700; color: var(--navy); font-size: 14px; }
+.mapa .btn { justify-self: start; }
 .contacto { list-style: none; margin: 0; padding: 0; display: grid; gap: 10px; min-width: 0; }
 .contacto li { display: flex; align-items: center; gap: 12px; padding: 6px 18px 6px 6px; border-radius: 999px; background: var(--tint); min-width: 0; }
 .contacto .ico { flex: none; width: 36px; height: 36px; border-radius: 50%; background: var(--navy); color: var(--white); display: grid; place-items: center; }
@@ -268,13 +291,60 @@ footer .logo { width: 260px; max-width: 100%; height: auto; }
 .contacto a:hover { text-decoration: underline; }
 .contacto .pend { color: var(--muted); font-weight: 400; font-style: italic; }
 .legal { background: var(--navy); color: var(--white); }
-.legal .wrap { padding-block: 12px; font-size: 13px; opacity: .85; }
+.legal .wrap { padding-block: 12px; font-size: 13px; display: flex; flex-wrap: wrap; gap: 8px 24px; justify-content: space-between; align-items: center; }
+.legal .exp { display: inline-flex; align-items: center; gap: 8px; font-weight: 700; letter-spacing: .02em; }
+.legal .exp b { font-family: var(--f-display); font-stretch: 125%; font-weight: 900; font-size: 18px; color: #5CD0FF; }
 
+/* Burbuja de ayuda con Chip */
+.ayuda {
+  position: fixed; z-index: 20;
+  right: calc(16px + env(safe-area-inset-right, 0px)); bottom: calc(16px + env(safe-area-inset-bottom, 0px));
+  display: flex; align-items: flex-end; gap: 10px; text-decoration: none;
+}
+.ayuda[hidden] { display: none; }
+.ayuda-cara {
+  position: relative; flex: none; width: 70px; height: 70px; border-radius: 50%;
+  background: radial-gradient(circle at 50% 35%, var(--white), #D6E8FF);
+  border: 3px solid var(--celeste); box-shadow: 0 10px 24px -8px rgb(10 46 92 / .55);
+  display: grid; place-items: center; transition: scale .15s;
+}
+.ayuda-cara img { width: 84%; height: auto; }
+.ayuda-cara .online { position: absolute; right: 2px; bottom: 4px; width: 15px; height: 15px; border-radius: 50%; background: var(--green); border: 2.5px solid var(--white); }
+.ayuda:hover .ayuda-cara { scale: 1.06; }
+.ayuda-burbuja {
+  max-width: 230px; margin-bottom: 18px; padding: 10px 14px; border-radius: 16px 16px 4px 16px;
+  background: var(--white); color: var(--slate); font-size: 14px; line-height: 1.35;
+  box-shadow: 0 12px 30px -10px rgb(10 46 92 / .45); border: 1px solid var(--line);
+  transform-origin: right bottom; transition: opacity .2s, scale .2s;
+}
+.ayuda-burbuja b { display: block; color: var(--navy); }
+.ayuda-burbuja em { font-style: normal; color: var(--green-ink); font-weight: 700; }
+.ayuda:not(.abierta):not(:hover):not(:focus-visible) .ayuda-burbuja { opacity: 0; scale: .85; pointer-events: none; }
+
+@media (max-width: 900px) {
+  .pie { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
+  .mapa { grid-column: 1 / -1; grid-row: 2; }
+}
 @media (max-width: 720px) {
   .mini-logo { display: none; }
-  .portada-in { padding-block: 92px 100px; }
-  .portada .s1, .portada .s3 { height: 64px; }
-  .portada .s2, .portada .s4 { height: 82px; }
+  .portada-in {
+    padding-block: 28px 36px; gap: 16px;
+    grid-template-columns: 112px minmax(0, 1fr);
+    grid-template-areas: "logo logo" "chip titulo" "lead lead" "benef benef" "cta cta";
+  }
+  .logo-card { justify-self: center; padding: 10px 18px; }
+  .logo-card img { width: 300px; }
+  .portada h1 { font-size: 22px; font-stretch: 110%; }
+  .chip-col { align-self: center; }
+  .chip-col::after { bottom: -6px; height: 18px; }
+  .beneficios { gap: 10px; }
+  .beneficios li { border-right: 0; margin-right: 0; padding-right: 0; flex: 1 1 100%; max-width: none; }
+  .b-ico { width: 36px; height: 36px; }
+  .btn-ver { justify-self: stretch; justify-content: center; }
+  .pie { grid-template-columns: minmax(0, 1fr); }
+  .mapa { grid-column: auto; grid-row: auto; }
+  .ayuda-cara { width: 60px; height: 60px; }
+  .ayuda-burbuja { max-width: 200px; font-size: 13px; }
   .row select { flex: 1 1 140px; }
   .portada .dots { display: none; }
   .sheet { grid-template-columns: 1fr; }
@@ -297,13 +367,24 @@ footer .logo { width: 260px; max-width: 100%; height: auto; }
 </style>
 
 <header class="portada">
-  <div class="shape s2"></div><div class="shape s1"></div>
-  <div class="shape s4"></div><div class="shape s3"></div>
-  <div class="shape dots"></div><div class="shape dots b"></div>
+  <svg class="circuitos" viewBox="0 0 1200 600" preserveAspectRatio="xMidYMid slice" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true">
+    <path d="M0 70h140l30 30h120l24-24h90"/><path d="M0 120h90l26 26v60"/><path d="M60 0v40l24 24h60"/>
+    <path d="M1200 90h-130l-30 30h-110"/><path d="M1200 150h-70l-24 24v70"/><path d="M1110 0v36l-22 22h-70"/>
+    <path d="M0 520h120l30-30h90"/><path d="M0 470h60l22 22v108"/><path d="M1200 540h-150l-26-26h-80l-20 20"/>
+    <path d="M1200 470h-60l-20 20v110"/><path d="M640 600v-40l20-20h120"/>
+    <g fill="currentColor" stroke="none"><circle cx="404" cy="76" r="4"/><circle cx="116" cy="206" r="4"/><circle cx="144" cy="64" r="4"/><circle cx="930" cy="120" r="4"/><circle cx="1106" cy="244" r="4"/><circle cx="240" cy="490" r="4"/><circle cx="944" cy="514" r="4"/><circle cx="780" cy="540" r="4"/></g>
+  </svg>
+  <div class="rayo"></div>
   <div class="wrap portada-in">
-    <img class="logo" src="img/logo-notebooksstore.png" alt="NotebooksStore.com · Accesorios para Portátiles" width="900" height="390">
-    <h1 class="display">Accesorios y repuestos para laptop</h1>
+    <div class="logo-card"><img src="img/logo-notebooksstore.png" alt="NotebooksStore.com · Accesorios para Portátiles" width="900" height="390"></div>
+    <div class="chip-col"><img src="img/chip-senalando.png" alt="Chip, la mascota de NotebooksStore, señalando el catálogo" width="396" height="506"></div>
+    <h1 class="display">Accesorios y repuestos <span>para laptop</span></h1>
     <p class="lead">Presentamos nuestro catálogo de <strong>teclados, cargadores, baterías, pantallas, memorias</strong> y otros productos.</p>
+    <ul class="beneficios">
+      <li><span class="b-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l7 3v6c0 4.5-3 7.5-7 9-4-1.5-7-4.5-7-9V6z"/><path d="M8.5 12l2.5 2.5 4.5-5"/></svg></span>Calidad garantizada</li>
+      <li><span class="b-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="8" height="7" rx="1.5"/><rect x="13" y="4" width="8" height="7" rx="1.5"/><rect x="3" y="13" width="8" height="7" rx="1.5"/><rect x="13" y="13" width="8" height="7" rx="1.5"/></svg></span>Amplia variedad de modelos</li>
+      <li><span class="b-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c1-4 4-6 8-6s7 2 8 6"/></svg></span>Asesoría personalizada</li>
+    </ul>
     <a class="btn-ver" href="#catalogo">Ver catálogo
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14M5 12l7 7 7-7"/></svg>
     </a>
@@ -336,23 +417,52 @@ footer .logo { width: 260px; max-width: 100%; height: auto; }
 </main>
 
 <footer>
-  <div class="wrap">
-    <img class="logo" src="img/logo-notebooksstore.png" alt="NotebooksStore.com" width="900" height="390" loading="lazy">
+  <div class="wrap pie">
+    <div class="pie-logo">
+      <img src="img/logo-notebooksstore.png" alt="NotebooksStore.com" width="900" height="390" loading="lazy">
+      <p>Accesorios y repuestos para laptop.</p>
+    </div>
+    <div class="mapa">
+      <h3 class="display">Ubicación</h3>
+      <svg viewBox="0 0 400 230" role="img" aria-label="Croquis: NotebooksStore está sobre la Calle México, casi esquina Calle Colombia, número 1448">
+        <rect width="400" height="230" fill="#FFFFFF"/>
+        <g fill="#E4EEFB">
+          <rect x="0" y="0" width="84" height="34" rx="6"/><rect x="96" y="0" width="143" height="34" rx="6"/><rect x="261" y="0" width="103" height="34" rx="6"/><rect x="376" y="0" width="24" height="34" rx="6"/>
+          <rect x="0" y="46" width="84" height="61" rx="6"/><rect x="96" y="46" width="143" height="61" rx="6"/><rect x="261" y="46" width="103" height="61" rx="6"/><rect x="376" y="46" width="24" height="61" rx="6"/>
+          <rect x="0" y="131" width="84" height="57" rx="6"/><rect x="96" y="131" width="143" height="57" rx="6"/><rect x="261" y="131" width="103" height="57" rx="6"/><rect x="376" y="131" width="24" height="57" rx="6"/>
+          <rect x="0" y="200" width="84" height="30" rx="6"/><rect x="96" y="200" width="143" height="30" rx="6"/><rect x="261" y="200" width="103" height="30" rx="6"/><rect x="376" y="200" width="24" height="30" rx="6"/>
+        </g>
+        <g stroke="#B9D3F5" stroke-width="1.5" stroke-dasharray="8 7"><path d="M0 119h400"/><path d="M250 0v230"/></g>
+        <g font-family="Lato, sans-serif" font-size="11" font-weight="900" fill="#0A2E5C" letter-spacing="1.5">
+          <text x="104" y="123">CALLE MÉXICO</text>
+          <text transform="translate(254 222) rotate(-90)">CALLE COLOMBIA</text>
+        </g>
+        <circle cx="214" cy="112" r="16" fill="#0088FF" fill-opacity=".18"/>
+        <path d="M214 116c-9-10-14-17-14-24a14 14 0 0 1 28 0c0 7-5 14-14 24z" fill="#0A2E5C" transform="translate(0 -8)"/>
+        <circle cx="214" cy="84" r="5" fill="#FFFFFF"/>
+        <g transform="translate(150 50)"><rect width="128" height="24" rx="12" fill="#0A2E5C"/><text x="64" y="16" text-anchor="middle" font-family="Lato, sans-serif" font-size="11" font-weight="900" fill="#FFFFFF">NotebooksStore #1448</text></g>
+      </svg>
+      <p class="dir">Calle México casi esquina Colombia #1448</p>
+      <a class="btn" href="https://www.google.com/maps/search/?api=1&amp;query=NotebooksStore%20Calle%20M%C3%A9xico%201448%20Bolivia" target="_blank" rel="noopener">Abrir en Google Maps</a>
+    </div>
     <ul class="contacto">
       <li><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor"/></svg></span>
         <span><a href="https://www.instagram.com/notebooksstore.com.bo/" target="_blank" rel="noopener">notebooksstore.com.bo</a></span></li>
       <li><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 3v11.5a3.5 3.5 0 1 1-3.5-3.5"/><path d="M14 3c.5 2.8 2.3 4.5 5 4.8"/></svg></span>
         <span><a href="https://www.tiktok.com/@notebooksstore.com" target="_blank" rel="noopener">notebooksstore.com</a></span></li>
-      <li><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s-7-6.2-7-11.5a7 7 0 0 1 14 0C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg></span>
-        <span>Calle México casi esquina Colombia #1448</span></li>
       <li><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 21l1.7-5A8.5 8.5 0 1 1 8 19.4z"/></svg></span>
         <span id="wa-pie" class="pend">WhatsApp: número pendiente</span></li>
       <li><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></span>
         <span class="pend">Horario: pendiente</span></li>
     </ul>
   </div>
-  <div class="legal"><div class="wrap">NotebooksStore · Accesorios y repuestos para laptop</div></div>
+  <div class="legal"><div class="wrap"><span>NotebooksStore · Accesorios y repuestos para laptop</span><span class="exp">Más de <b>25</b> años de experiencia</span></div></div>
 </footer>
+
+<a class="ayuda" id="ayuda" href="#" target="_blank" rel="noopener" hidden>
+  <span class="ayuda-burbuja" id="ayuda-txt"><b>¿Tienes dudas?</b> Consúltanos por WhatsApp</span>
+  <span class="ayuda-cara"><img src="img/chip-cara.png" alt="" width="180" height="142"><i class="online"></i></span>
+</a>
 
 <dialog id="ficha" aria-labelledby="f-title">
   <button class="close" id="f-close" type="button" aria-label="Cerrar ficha">×</button>
@@ -629,13 +739,57 @@ function abrirFicha(id) {
   $('#ficha').showModal();
 }
 
+// Burbuja de Chip: cambia el mensaje según la categoría o la búsqueda y lleva a WhatsApp.
+const BUSCAS = { teclados: 'un teclado', cargadores: 'un cargador', baterias: 'una batería', pantallas: 'una pantalla',
+  memorias: 'una memoria RAM', discos: 'un disco SSD', accesorios: 'un accesorio' };
+let tBurbuja;
+function abrirBurbuja() {
+  const a = $('#ayuda');
+  a.classList.add('abierta');
+  clearTimeout(tBurbuja);
+  tBurbuja = setTimeout(() => a.classList.remove('abierta'), 8000);
+}
+function actualizarAyuda() {
+  const q = state.q.trim();
+  const busca = BUSCAS[state.cat];
+  let txt, msg;
+  if (q) {
+    txt = `<b>¿No encuentras lo que buscas?</b> Pregúntanos por <em>${esc(q)}</em>`;
+    msg = `Hola NotebooksStore, estoy buscando: ${q}. ¿Lo tienen?`;
+  } else if (busca) {
+    txt = `<b>¿Buscas ${busca}?</b> ¿Tienes dudas? Consúltanos`;
+    msg = `Hola NotebooksStore, estoy buscando ${busca} para mi laptop. ¿Me pueden ayudar?`;
+  } else {
+    txt = '<b>¿Tienes dudas?</b> Consúltanos por WhatsApp';
+    msg = 'Hola NotebooksStore, tengo una consulta sobre un producto.';
+  }
+  $('#ayuda-txt').innerHTML = txt;
+  const a = $('#ayuda');
+  a.href = waLink(msg, true);
+  a.setAttribute('aria-label', `${txt.replace(/<[^>]+>/g, ' ').replace(/\s+/g, ' ').trim()} (abre WhatsApp)`);
+}
+let ayudaVista = false;
+function revisarAyuda() {
+  const visible = $('.portada').getBoundingClientRect().bottom < innerHeight * 0.6;
+  const a = $('#ayuda');
+  a.hidden = !visible;
+  // Al llegar al final, Chip sube para no tapar la franja inferior.
+  const legalTop = $('.legal').getBoundingClientRect().top;
+  a.style.bottom = legalTop < innerHeight ? `${innerHeight - legalTop + 12}px` : '';
+  if (visible && !ayudaVista) { ayudaVista = true; abrirBurbuja(); }
+}
+addEventListener('scroll', revisarAyuda, { passive: true });
+
 let primeraCarga = true;
 function leerHash() {
   const h = location.hash.slice(1);
   state.cat = CATEGORIAS.some((c) => c.id === h) ? h : 'todos';
   render();
+  actualizarAyuda();
   if (primeraCarga && state.cat !== 'todos') $('#catalogo').scrollIntoView();
+  else if (!primeraCarga && BUSCAS[state.cat]) abrirBurbuja();
   primeraCarga = false;
+  revisarAyuda();
 }
 
 $('#chips').addEventListener('click', (e) => {
@@ -643,7 +797,14 @@ $('#chips').addEventListener('click', (e) => {
   if (b) location.hash = b.dataset.cat;
 });
 window.addEventListener('hashchange', leerHash);
-$('#q').addEventListener('input', (e) => { state.q = e.target.value; render(); });
+let tBusqueda;
+$('#q').addEventListener('input', (e) => {
+  state.q = e.target.value;
+  render();
+  actualizarAyuda();
+  clearTimeout(tBusqueda);
+  if (state.q.trim()) tBusqueda = setTimeout(abrirBurbuja, 900);
+});
 $('#marca').addEventListener('change', (e) => { state.marca = e.target.value; render(); });
 $('#orden').addEventListener('change', (e) => { state.orden = e.target.value; render(); });
 $('#secciones').addEventListener('click', (e) => {
