@@ -55,67 +55,30 @@ button, input, select { font: inherit; color: inherit; }
   text-transform: uppercase; letter-spacing: .01em; color: var(--navy);
 }
 
-/* Portada: fondo azul tecnológico como el banner "Catálogo de productos", Chip a la izquierda señalando el texto. */
-.portada {
-  position: relative; overflow: hidden; color: var(--white);
-  background:
-    radial-gradient(ellipse 60% 70% at 78% 0%, rgb(0 136 255 / .55), transparent 70%),
-    radial-gradient(ellipse 45% 60% at 18% 100%, rgb(0 136 255 / .45), transparent 70%),
-    linear-gradient(135deg, #061C3D 0%, var(--navy) 45%, #0B4A9A 100%);
-}
-.portada .circuitos { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; color: #4FB3FF; opacity: .45; }
-.portada .rayo {
-  position: absolute; pointer-events: none; inset: -20% auto auto 38%; width: 34%; height: 140%;
-  background: linear-gradient(90deg, transparent, rgb(120 200 255 / .16), transparent);
-  transform: rotate(24deg);
-}
-.portada-in {
-  position: relative; padding-block: 48px 56px;
-  display: grid; gap: 18px 40px; align-items: center;
-  grid-template-columns: minmax(0, 4fr) minmax(0, 7fr);
-  grid-template-areas: "chip logo" "chip titulo" "chip lead" "chip benef" "chip cta";
-}
-.logo-card {
-  grid-area: logo; justify-self: start; width: fit-content; max-width: 100%;
-  background: var(--white); border-radius: 22px; padding: 14px 26px;
-  box-shadow: 0 0 0 1px rgb(255 255 255 / .5), 0 0 48px rgb(0 136 255 / .6);
-}
-.logo-card img { display: block; width: 380px; max-width: 100%; height: auto; }
-.chip-col { grid-area: chip; align-self: end; justify-self: center; position: relative; width: 100%; max-width: 330px; }
-.chip-col::after {
-  content: ""; position: absolute; left: 10%; right: 10%; bottom: -10px; height: 34px; border-radius: 50%;
-  background: radial-gradient(closest-side, rgb(0 170 255 / .7), transparent);
-}
-.chip-col img { position: relative; z-index: 1; display: block; width: 100%; height: auto; filter: drop-shadow(0 18px 24px rgb(0 0 0 / .35)); }
-.portada h1 { grid-area: titulo; margin: 0; color: var(--white); font-size: clamp(26px, 4.6vw, 50px); font-weight: 900; line-height: 1.02; text-wrap: balance; text-shadow: 0 4px 18px rgb(0 0 0 / .3); }
+/* Portada: el banner oficial "Catálogo de productos" y debajo una franja con la presentación. */
+.portada { background: #061C3D; }
+.portada-banner { display: block; width: 100%; max-width: 1672px; height: auto; aspect-ratio: 1672 / 941; margin: 0 auto; }
+.portada-band { background: linear-gradient(90deg, #061C3D, var(--navy) 55%, #0B4A9A); color: var(--white); border-top: 1px solid rgb(0 136 255 / .45); }
+.portada-band .wrap { padding-block: 22px; display: flex; flex-wrap: wrap; gap: 14px 32px; align-items: center; justify-content: space-between; }
+.portada-txt { display: grid; gap: 6px; min-width: 0; flex: 1 1 420px; }
+.portada h1 { margin: 0; color: var(--white); font-size: clamp(20px, 2.6vw, 30px); font-weight: 900; line-height: 1.08; text-wrap: balance; }
 .portada h1 span {
-  display: block; color: #33B4FF;
+  color: #33B4FF;
   background: linear-gradient(90deg, #5CD0FF, var(--cyan)); -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent;
 }
-.portada .lead { grid-area: lead; margin: 0; max-width: 52ch; font-size: clamp(15px, 1.8vw, 18px); color: rgb(255 255 255 / .88); }
+.portada .lead { margin: 0; max-width: 60ch; font-size: clamp(14px, 1.6vw, 17px); color: rgb(255 255 255 / .88); }
 .portada .lead strong { color: var(--white); }
-.beneficios { grid-area: benef; list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 12px 0; }
-.beneficios li {
-  display: flex; align-items: center; gap: 10px; padding-right: 18px; margin-right: 18px;
-  border-right: 1px solid rgb(255 255 255 / .25);
-  font-family: var(--f-display); font-stretch: 100%; font-weight: 700; font-size: 12.5px; line-height: 1.2;
-  text-transform: uppercase; letter-spacing: .04em; max-width: 13em;
-}
-.beneficios li:last-child { border-right: 0; margin-right: 0; padding-right: 0; }
-.b-ico { flex: none; width: 42px; height: 42px; border-radius: 50%; border: 2px solid #33B4FF; display: grid; place-items: center; box-shadow: 0 0 14px rgb(0 136 255 / .5); }
-.b-ico svg { width: 20px; height: 20px; }
 .btn-ver {
-  grid-area: cta; justify-self: start; display: inline-flex; align-items: center; gap: 10px;
+  flex: none; display: inline-flex; align-items: center; gap: 10px;
   padding: 12px 24px; border-radius: 999px; background: var(--white); color: var(--navy);
   font-weight: 900; text-decoration: none; letter-spacing: .02em;
   box-shadow: 0 0 24px rgb(0 136 255 / .5);
 }
 .btn-ver:hover { background: var(--cyan); color: var(--white); }
 .btn-ver svg { width: 16px; height: 16px; }
-.demo-note { background: var(--navy); color: var(--white); }
+.demo-note { background: #061C3D; color: var(--white); }
 .demo-note .wrap { padding-block: 8px; font-size: 13px; display: flex; gap: 10px; align-items: center; justify-content: center; text-align: center; }
 .demo-note b { font-size: 10px; letter-spacing: .14em; text-transform: uppercase; padding: 2px 8px; border-radius: 999px; background: var(--cyan); }
-
 /* Barra de filtros */
 .toolbar {
   position: sticky; top: env(safe-area-inset-top, 0px); z-index: 5;
@@ -153,9 +116,9 @@ main {
   background-size: 280px 280px;
 }
 main .wrap { padding-block: 28px 56px; display: grid; gap: 40px; }
-.seccion { display: grid; gap: 16px; }
+.seccion { display: grid; gap: 16px; min-width: 0; }
 .sec-head { display: flex; align-items: center; gap: 14px; }
-.sec-head h2 { margin: 0; font-size: clamp(20px, 3vw, 28px); white-space: nowrap; }
+.sec-head h2 { margin: 0; font-size: clamp(18px, 3vw, 28px); min-width: 0; }
 .sec-head .n { color: var(--muted); font-size: 14px; white-space: nowrap; font-variant-numeric: tabular-nums; }
 .sec-head .rule { flex: 1; min-width: 24px; height: 8px; display: flex; align-items: center; gap: 4px; }
 .sec-head .rule::before { content: ""; flex: 1; height: 1.5px; background: var(--navy); }
@@ -327,26 +290,12 @@ footer { background: var(--surface); border-top: 1px solid var(--line); }
 }
 @media (max-width: 720px) {
   .mini-logo { display: none; }
-  .portada-in {
-    padding-block: 28px 36px; gap: 16px;
-    grid-template-columns: 112px minmax(0, 1fr);
-    grid-template-areas: "logo logo" "chip titulo" "lead lead" "benef benef" "cta cta";
-  }
-  .logo-card { justify-self: center; padding: 10px 18px; }
-  .logo-card img { width: 300px; }
-  .portada h1 { font-size: 22px; font-stretch: 110%; }
-  .chip-col { align-self: center; }
-  .chip-col::after { bottom: -6px; height: 18px; }
-  .beneficios { gap: 10px; }
-  .beneficios li { border-right: 0; margin-right: 0; padding-right: 0; flex: 1 1 100%; max-width: none; }
-  .b-ico { width: 36px; height: 36px; }
-  .btn-ver { justify-self: stretch; justify-content: center; }
+  .btn-ver { flex: 1 1 100%; justify-content: center; }
   .pie { grid-template-columns: minmax(0, 1fr); }
   .mapa { grid-column: auto; grid-row: auto; }
   .ayuda-cara { width: 60px; height: 60px; }
   .ayuda-burbuja { max-width: 200px; font-size: 13px; }
   .row select { flex: 1 1 140px; }
-  .portada .dots { display: none; }
   .sheet { grid-template-columns: 1fr; }
   .sheet .ph { aspect-ratio: 16 / 9; min-height: 0; padding-top: 0; align-content: center; }
   .sheet .ph.foto { aspect-ratio: auto; padding-top: 0; }
@@ -367,27 +316,18 @@ footer { background: var(--surface); border-top: 1px solid var(--line); }
 </style>
 
 <header class="portada">
-  <svg class="circuitos" viewBox="0 0 1200 600" preserveAspectRatio="xMidYMid slice" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true">
-    <path d="M0 70h140l30 30h120l24-24h90"/><path d="M0 120h90l26 26v60"/><path d="M60 0v40l24 24h60"/>
-    <path d="M1200 90h-130l-30 30h-110"/><path d="M1200 150h-70l-24 24v70"/><path d="M1110 0v36l-22 22h-70"/>
-    <path d="M0 520h120l30-30h90"/><path d="M0 470h60l22 22v108"/><path d="M1200 540h-150l-26-26h-80l-20 20"/>
-    <path d="M1200 470h-60l-20 20v110"/><path d="M640 600v-40l20-20h120"/>
-    <g fill="currentColor" stroke="none"><circle cx="404" cy="76" r="4"/><circle cx="116" cy="206" r="4"/><circle cx="144" cy="64" r="4"/><circle cx="930" cy="120" r="4"/><circle cx="1106" cy="244" r="4"/><circle cx="240" cy="490" r="4"/><circle cx="944" cy="514" r="4"/><circle cx="780" cy="540" r="4"/></g>
-  </svg>
-  <div class="rayo"></div>
-  <div class="wrap portada-in">
-    <div class="logo-card"><img src="img/logo-notebooksstore.png" alt="NotebooksStore.com · Accesorios para Portátiles" width="900" height="390"></div>
-    <div class="chip-col"><img src="img/chip-senalando.png" alt="Chip, la mascota de NotebooksStore, señalando el catálogo" width="396" height="506"></div>
-    <h1 class="display">Accesorios y repuestos <span>para laptop</span></h1>
-    <p class="lead">Presentamos nuestro catálogo de <strong>teclados, cargadores, baterías, pantallas, memorias</strong> y otros productos.</p>
-    <ul class="beneficios">
-      <li><span class="b-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l7 3v6c0 4.5-3 7.5-7 9-4-1.5-7-4.5-7-9V6z"/><path d="M8.5 12l2.5 2.5 4.5-5"/></svg></span>Calidad garantizada</li>
-      <li><span class="b-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="8" height="7" rx="1.5"/><rect x="13" y="4" width="8" height="7" rx="1.5"/><rect x="3" y="13" width="8" height="7" rx="1.5"/><rect x="13" y="13" width="8" height="7" rx="1.5"/></svg></span>Amplia variedad de modelos</li>
-      <li><span class="b-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c1-4 4-6 8-6s7 2 8 6"/></svg></span>Asesoría personalizada</li>
-    </ul>
-    <a class="btn-ver" href="#catalogo">Ver catálogo
-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14M5 12l7 7 7-7"/></svg>
-    </a>
+  <img class="portada-banner" src="img/portada-catalogo.webp" width="1672" height="941"
+       alt="NotebooksStore.com, Accesorios para Portátiles. Catálogo de productos: calidad garantizada, amplia variedad de modelos y asesoría personalizada. Chip, la mascota, sostiene una laptop con el pulgar arriba.">
+  <div class="portada-band">
+    <div class="wrap">
+      <div class="portada-txt">
+        <h1 class="display">Accesorios y repuestos <span>para laptop</span></h1>
+        <p class="lead">Presentamos nuestro catálogo de <strong>teclados, cargadores, baterías, pantallas, memorias</strong> y otros productos.</p>
+      </div>
+      <a class="btn-ver" href="#catalogo">Ver catálogo
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14M5 12l7 7 7-7"/></svg>
+      </a>
+    </div>
   </div>
 </header>
 <div class="demo-note"><div class="wrap"><b>Demo</b> Versión de muestra: solo la memoria Crucial DDR5 es un producto real; los demás son de ejemplo.</div></div>
