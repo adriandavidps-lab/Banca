@@ -17,6 +17,7 @@
   --accent: #A97C2F;       /* color de acento */
   --ph: #E8ECF3;           /* fondo de foto pendiente */
   --ph-ink: #7A8BA8;
+  --photo-bg: #FFFFFF;     /* fondo blanco de las fotos de producto, igual en ambos temas */
   --ok: #1E7A4C;  --ok-bg: #E2F3EA;
   --low: #9A5B00; --low-bg: #FBEFD9;
   --ord: #2F5597; --ord-bg: #E3EBF8;
@@ -154,6 +155,10 @@ main .wrap { padding-block: 24px 48px; }
 }
 .ph svg { width: 42%; max-width: 120px; height: auto; }
 .ph small { font-size: 11px; text-transform: uppercase; letter-spacing: .12em; }
+.ph.foto { background: var(--photo-bg); }
+.ph img { display: block; width: 100%; max-width: 100%; aspect-ratio: 4 / 3; object-fit: contain; }
+.gama { margin: 0; font-size: 12.5px; font-weight: 600; color: var(--ink); }
+.gama::before { content: "Gama: "; font-weight: 500; color: var(--muted); }
 .card .body { padding: 14px 16px 16px; display: flex; flex-direction: column; gap: 8px; flex: 1; }
 .meta { display: flex; justify-content: space-between; gap: 8px; font-size: 12px; color: var(--muted); }
 .meta .cat { text-transform: uppercase; letter-spacing: .1em; font-weight: 600; color: var(--accent); }
@@ -186,6 +191,15 @@ dialog::backdrop { background: rgb(10 18 32 / .55); }
 .sheet { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); }
 .sheet .ph { aspect-ratio: auto; min-height: 100%; }
 .sheet .ph svg { width: 55%; }
+.sheet .ph.foto { align-content: start; padding-top: 24px; }
+.extra { display: grid; gap: 4px; font-size: 14px; }
+.extra h4 { margin: 0; font-size: 12px; text-transform: uppercase; letter-spacing: .1em; color: var(--muted); font-weight: 600; }
+.extra p { margin: 0; }
+.extra ul { margin: 0; padding-left: 18px; display: grid; gap: 2px; }
+.extra.note { background: var(--low-bg); border-radius: 8px; padding: 12px 14px; }
+.extra.note h4 { color: var(--low); }
+#f-extra { display: grid; gap: 14px; }
+#f-extra:empty { display: none; }
 .sheet .info { padding: 24px; display: grid; gap: 14px; align-content: start; min-width: 0; }
 .sheet h3 { font-family: var(--f-display); font-weight: 500; font-size: 26px; line-height: 1.15; margin: 0; text-wrap: balance; }
 .close {
@@ -222,6 +236,8 @@ footer dd { margin: 0; }
   .sheet { grid-template-columns: 1fr; }
   .sheet .ph { aspect-ratio: 16 / 9; min-height: 0; }
   .sheet .ph svg { width: 30%; }
+  .sheet .ph.foto { aspect-ratio: auto; padding-top: 0; }
+  .sheet .ph.foto img { max-height: 40vh; }
   .edition { text-align: left; }
   .grid { grid-template-columns: 1fr 1fr; gap: 12px; }
   .card .body { padding: 12px; }
@@ -313,6 +329,7 @@ footer dd { margin: 0; }
       <h3 id="f-title"></h3>
       <p class="compat" id="f-desc"></p>
       <table><tbody id="f-specs"></tbody></table>
+      <div id="f-extra"></div>
       <div class="price-row"><span class="stock" id="f-stock"></span><span class="price" id="f-price"></span></div>
       <label class="msg-label" for="f-msg">Mensaje para el cliente</label>
       <textarea id="f-msg" readonly></textarea>
@@ -392,6 +409,16 @@ const PRODUCTOS = [
   { cat: 'pantallas', sku: 'PAN-156-144', nombre: 'Pantalla 15.6" Full HD 144 Hz', marca: 'Universal', compat: 'Laptops gamer 15.6" con conector eDP de 40 pines', precio: 110, stock: 'order',
     specs: [['Tamaño', '15.6"'], ['Resolución', '1920 × 1080'], ['Panel', 'IPS · 144 Hz'], ['Conector', 'eDP 40 pines']] },
 
+  { cat: 'memorias', sku: 'RAM-CR-D5-8-5600', nombre: 'Memoria RAM Crucial DDR5 8 GB 5600 MHz', marca: 'Universal',
+    foto: 'img/memoria-crucial-ddr5-5600-8gb.jpg',
+    compat: 'Laptops con ranura DDR5 SO-DIMM, de 2022 en adelante', precio: null, stock: 'ok',
+    gama: 'Media-alta y gamer (2022 en adelante)',
+    specs: [['Capacidad', '8 GB'], ['Tipo', 'DDR5 SO-DIMM'], ['Velocidad', '5600 MHz (PC5-44800)'], ['Latencia', 'CL46'], ['Voltaje', '1.1 V'], ['Fabricante', 'Crucial (by Micron)'], ['Modelo', 'CT8G56C46S5']],
+    procesadores: ['Intel Core 12.ª, 13.ª y 14.ª generación', 'Intel Core Ultra series H y HX', 'AMD Ryzen 6000, 7035, 7040, 7045HX y 8040'],
+    equipos: 'Lenovo Legion y LOQ, HP Omen, Dell G15, Asus ROG Strix, entre otros de 2022 en adelante.',
+    notas: ['Que la laptop tenga ranura DDR5. Algunos equipos con estos procesadores vienen con DDR4, que no es compatible (la muesca es distinta).',
+            'Que la memoria no esté soldada a la placa, como en muchas ultradelgadas y en las MacBook.',
+            'Si el equipo trabaja a 4800 o 5200 MHz, esta memoria funciona igual a esa velocidad.'] },
   { cat: 'memorias', sku: 'RAM-D4-8-3200', nombre: 'Memoria RAM DDR4 8 GB 3200 MHz', marca: 'Universal', compat: 'Laptops con ranura SO-DIMM DDR4', precio: 22, stock: 'ok',
     specs: [['Capacidad', '8 GB'], ['Tipo', 'DDR4 SO-DIMM'], ['Velocidad', '3200 MHz'], ['Voltaje', '1.2 V']] },
   { cat: 'memorias', sku: 'RAM-D4-16-3200', nombre: 'Memoria RAM DDR4 16 GB 3200 MHz', marca: 'Universal', compat: 'Laptops con ranura SO-DIMM DDR4', precio: 40, stock: 'ok',
@@ -428,8 +455,15 @@ const esc = (s) => s.replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>'
 
 PRODUCTOS.forEach((p, i) => {
   p.orden = i;
-  p.texto = norm([p.nombre, p.sku, p.compat, p.marca, nombreCat(p.cat), ...p.specs.flat()].join(' '));
+  p.texto = norm([p.nombre, p.sku, p.compat, p.marca, nombreCat(p.cat), ...p.specs.flat(),
+    p.gama || '', ...(p.procesadores || []), p.equipos || ''].join(' '));
 });
+
+// Sin precio cargado se muestra "Consultar precio", aunque los precios estén visibles.
+const precioTxt = (p) => state.precios && p.precio != null ? dinero(p.precio) : null;
+const fotoHTML = (p) => p.foto
+  ? `<div class="ph foto"><img src="${p.foto}" alt="${esc(p.nombre)}" loading="lazy"></div>`
+  : `<div class="ph">${icono(p.cat)}<small>Foto pendiente</small></div>`;
 
 const state = { cat: 'todos', q: '', marca: 'todas', orden: 'relevancia', precios: true };
 try { state.precios = localStorage.getItem('nbs-precios') !== '0'; } catch (e) {}
@@ -457,8 +491,8 @@ function render() {
   let lista = base.filter((p) => state.cat === 'todos' || p.cat === state.cat);
   const orden = {
     'relevancia': (a, b) => a.orden - b.orden,
-    'precio-asc': (a, b) => a.precio - b.precio,
-    'precio-desc': (a, b) => b.precio - a.precio,
+    'precio-asc': (a, b) => (a.precio ?? Infinity) - (b.precio ?? Infinity),
+    'precio-desc': (a, b) => (b.precio ?? -Infinity) - (a.precio ?? -Infinity),
     'nombre': (a, b) => a.nombre.localeCompare(b.nombre, 'es')
   }[state.orden];
   lista = lista.slice().sort(orden);
@@ -469,15 +503,16 @@ function render() {
 
   $('#grid').innerHTML = lista.map((p) => `
     <article class="card">
-      <div class="ph">${icono(p.cat)}<small>Foto pendiente</small></div>
+      ${fotoHTML(p)}
       <div class="body">
         <div class="meta"><span class="cat">${nombreCat(p.cat)}</span></div>
         <h3>${esc(p.nombre)}</h3>
         <p class="compat">${esc(p.compat)}</p>
+        ${p.gama ? `<p class="gama">${esc(p.gama)}</p>` : ''}
         <ul class="specs">${p.specs.slice(0, 3).map((s) => `<li>${esc(s[1])}</li>`).join('')}</ul>
         <div class="foot">
           <span class="stock ${p.stock}">${STOCK[p.stock]}</span>
-          ${state.precios ? `<span class="price">${dinero(p.precio)}</span>` : '<span class="price ask">Consultar precio</span>'}
+          ${precioTxt(p) ? `<span class="price">${precioTxt(p)}</span>` : '<span class="price ask">Consultar precio</span>'}
         </div>
         <button type="button" class="open" data-sku="${p.sku}">Ver ficha completa</button>
       </div>
@@ -491,26 +526,38 @@ function mensaje(p) {
     `*${p.nombre}*`,
     `Compatible: ${p.compat}`,
     ...p.specs.map((s) => `• ${s[0]}: ${s[1]}`),
+    ...(p.gama ? [`Gama: ${p.gama}`] : []),
+    ...(p.procesadores ? [`Procesadores: ${p.procesadores.join('; ')}`] : []),
     `Disponibilidad: ${STOCK[p.stock]}`
   ];
-  lineas.push(state.precios ? `Precio: ${dinero(p.precio)}` : `Precio: a consultar`);
+  lineas.push(`Precio: ${precioTxt(p) || 'a consultar'}`);
   return lineas.join('\n');
 }
 
 function abrirFicha(sku) {
   const p = PRODUCTOS.find((x) => x.sku === sku);
   if (!p) return;
-  $('#f-ph').innerHTML = `${icono(p.cat)}<small>Foto pendiente</small>`;
+  const ph = $('#f-ph');
+  ph.className = p.foto ? 'ph foto' : 'ph';
+  ph.innerHTML = p.foto ? `<img src="${p.foto}" alt="${esc(p.nombre)}">` : `${icono(p.cat)}<small>Foto pendiente</small>`;
   $('#f-cat').textContent = nombreCat(p.cat);
   $('#f-title').textContent = p.nombre;
   $('#f-desc').textContent = 'Compatible con: ' + p.compat;
-  $('#f-specs').innerHTML = [['Marca', p.marca], ...p.specs].map((s) => `<tr><th>${esc(s[0])}</th><td>${esc(s[1])}</td></tr>`).join('');
+  const filas = p.marca === 'Universal' ? p.specs : [['Marca', p.marca], ...p.specs];
+  $('#f-specs').innerHTML = filas.map((s) => `<tr><th>${esc(s[0])}</th><td>${esc(s[1])}</td></tr>`).join('');
+  const lista = (items) => `<ul>${items.map((t) => `<li>${esc(t)}</li>`).join('')}</ul>`;
+  $('#f-extra').innerHTML = [
+    p.gama ? `<div class="extra"><h4>Gama de equipo</h4><p>${esc(p.gama)}</p></div>` : '',
+    p.procesadores ? `<div class="extra"><h4>Procesadores compatibles</h4>${lista(p.procesadores)}</div>` : '',
+    p.equipos ? `<div class="extra"><h4>Ejemplos de equipos</h4><p>${esc(p.equipos)}</p></div>` : '',
+    p.notas ? `<div class="extra note"><h4>Antes de vender, confirma</h4>${lista(p.notas)}</div>` : ''
+  ].join('');
   const st = $('#f-stock');
   st.className = 'stock ' + p.stock;
   st.textContent = STOCK[p.stock];
   const pr = $('#f-price');
-  pr.className = state.precios ? 'price' : 'price ask';
-  pr.textContent = state.precios ? dinero(p.precio) : 'Consultar precio';
+  pr.className = precioTxt(p) ? 'price' : 'price ask';
+  pr.textContent = precioTxt(p) || 'Consultar precio';
   const msg = mensaje(p);
   $('#f-msg').value = msg;
   $('#f-wa').href = 'https://wa.me/?text=' + encodeURIComponent(msg);
