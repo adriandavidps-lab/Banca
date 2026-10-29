@@ -232,6 +232,9 @@ td { font-variant-numeric: tabular-nums; color: var(--slate); }
 .btn.primary { background: var(--celeste); color: var(--white); border-color: var(--celeste); flex: 1 1 100%; }
 .btn.primary:hover { background: var(--navy); border-color: var(--navy); }
 .btn svg { width: 18px; height: 18px; }
+.btn.mini { padding: 4px 12px; font-size: 12px; border-width: 1px; }
+.wa-alt { margin: 0; font-size: 13px; color: var(--muted); display: flex; flex-wrap: wrap; gap: 6px 8px; align-items: center; }
+.wa-num { color: var(--navy); user-select: all; font-variant-numeric: tabular-nums; }
 #f-copytext { width: 100%; min-height: 90px; border-radius: 10px; border: 1px solid var(--line); padding: 10px; font: 13px/1.45 var(--f-body); color: var(--slate); background: var(--bg); }
 
 /* Pie: logo | croquis de ubicación | redes y contacto */
@@ -421,6 +424,8 @@ footer { background: var(--surface); border-top: 1px solid var(--line); }
         <button class="btn" id="f-copy" type="button">Copiar ficha</button>
       </div>
       <textarea id="f-copytext" readonly hidden aria-label="Ficha del producto para copiar"></textarea>
+      <p class="wa-alt">¿No se abre WhatsApp? Escríbenos al <b class="wa-num"></b>
+        <button class="btn mini copy-num" type="button">Copiar número</button></p>
     </div>
   </div>
 </dialog>
@@ -576,9 +581,27 @@ const marcas = [...new Set(PRODUCTOS.map((p) => p.marca))]
   .sort((a, b) => a === 'Universal' ? 1 : b === 'Universal' ? -1 : a.localeCompare(b));
 $('#marca').insertAdjacentHTML('beforeend', marcas.map((m) => `<option value="${esc(m)}">${m === 'Universal' ? 'Universal / genérico' : esc(m)}</option>`).join(''));
 if (WHATSAPP) {
+  const numTxt = `+${WHATSAPP.slice(0, 3)} ${WHATSAPP.slice(3)}`;
   const w = $('#wa-pie');
   w.classList.remove('pend');
-  w.innerHTML = `<a href="https://wa.me/${WHATSAPP}" target="_blank" rel="noopener">WhatsApp +${WHATSAPP.slice(0, 3)} ${WHATSAPP.slice(3)}</a>`;
+  w.innerHTML = `WhatsApp <a class="wa-num" href="https://wa.me/${WHATSAPP}" target="_blank" rel="noopener">${numTxt}</a>
+    <button class="btn mini copy-num" type="button">Copiar</button>`;
+  document.querySelectorAll('.wa-num').forEach((el) => { el.textContent = numTxt; });
+  // Copia el número; si el navegador no lo permite, deja el número seleccionado para copiarlo a mano.
+  document.addEventListener('click', (e) => {
+    const btn = e.target.closest('.copy-num');
+    if (!btn) return;
+    const num = btn.parentElement.querySelector('.wa-num');
+    navigator.clipboard.writeText(numTxt)
+      .then(() => { btn.textContent = 'Copiado'; })
+      .catch(() => {
+        const r = document.createRange(); r.selectNodeContents(num);
+        const sel = getSelection(); sel.removeAllRanges(); sel.addRange(r);
+        btn.textContent = 'Selecciónalo y copia';
+      });
+  });
+} else {
+  document.querySelector('.wa-alt').hidden = true;
 }
 
 function filtrarBase() {
