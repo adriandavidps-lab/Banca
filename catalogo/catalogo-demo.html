@@ -428,7 +428,7 @@ footer { background: var(--surface); border-top: 1px solid var(--line); }
 <script>
 // Número de WhatsApp de la tienda: código de país + número, solo dígitos (ej. '5917XXXXXXX').
 // Mientras esté vacío, el botón abre WhatsApp para elegir el chat.
-const WHATSAPP = '';
+const WHATSAPP = '59164043888';
 
 const ICONS = {
   teclados: '<rect x="6" y="18" width="52" height="28" rx="3"/><path d="M12 25h4M20 25h4M28 25h4M36 25h4M44 25h8M12 32h6M22 32h4M30 32h4M38 32h4M46 32h6M18 39h28"/>',
@@ -575,7 +575,11 @@ const state = { cat: 'todos', q: '', marca: 'todas', orden: 'catalogo' };
 const marcas = [...new Set(PRODUCTOS.map((p) => p.marca))]
   .sort((a, b) => a === 'Universal' ? 1 : b === 'Universal' ? -1 : a.localeCompare(b));
 $('#marca').insertAdjacentHTML('beforeend', marcas.map((m) => `<option value="${esc(m)}">${m === 'Universal' ? 'Universal / genérico' : esc(m)}</option>`).join(''));
-if (WHATSAPP) { const w = $('#wa-pie'); w.classList.remove('pend'); w.textContent = '+' + WHATSAPP; }
+if (WHATSAPP) {
+  const w = $('#wa-pie');
+  w.classList.remove('pend');
+  w.innerHTML = `<a href="https://wa.me/${WHATSAPP}" target="_blank" rel="noopener">WhatsApp +${WHATSAPP.slice(0, 3)} ${WHATSAPP.slice(3)}</a>`;
+}
 
 function filtrarBase() {
   const q = norm(state.q.trim());
