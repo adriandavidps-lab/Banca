@@ -258,7 +258,7 @@ footer dd { margin: 0; }
     <div class="row">
       <label class="search">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
-        <input id="q" type="search" placeholder="Buscar por modelo, código o especificación (ej. HT03XL, 65W, DDR4)" aria-label="Buscar productos">
+        <input id="q" type="search" placeholder="Buscar por modelo o característica (ej. HP 15-BS, 65W, DDR4)" aria-label="Buscar productos">
       </label>
       <select id="marca" aria-label="Filtrar por marca compatible">
         <option value="todas">Todas las marcas</option>
@@ -309,7 +309,7 @@ footer dd { margin: 0; }
   <div class="sheet">
     <div class="ph" id="f-ph"></div>
     <div class="info">
-      <div class="meta"><span class="cat" id="f-cat"></span><span class="sku" id="f-sku"></span></div>
+      <div class="meta"><span class="cat" id="f-cat"></span></div>
       <h3 id="f-title"></h3>
       <p class="compat" id="f-desc"></p>
       <table><tbody id="f-specs"></tbody></table>
@@ -471,7 +471,7 @@ function render() {
     <article class="card">
       <div class="ph">${icono(p.cat)}<small>Foto pendiente</small></div>
       <div class="body">
-        <div class="meta"><span class="cat">${nombreCat(p.cat)}</span><span class="sku">${p.sku}</span></div>
+        <div class="meta"><span class="cat">${nombreCat(p.cat)}</span></div>
         <h3>${esc(p.nombre)}</h3>
         <p class="compat">${esc(p.compat)}</p>
         <ul class="specs">${p.specs.slice(0, 3).map((s) => `<li>${esc(s[1])}</li>`).join('')}</ul>
@@ -489,7 +489,6 @@ function mensaje(p) {
     `Hola, te comparto este producto de NotebooksStore:`,
     ``,
     `*${p.nombre}*`,
-    `Código: ${p.sku}`,
     `Compatible: ${p.compat}`,
     ...p.specs.map((s) => `• ${s[0]}: ${s[1]}`),
     `Disponibilidad: ${STOCK[p.stock]}`
@@ -503,7 +502,6 @@ function abrirFicha(sku) {
   if (!p) return;
   $('#f-ph').innerHTML = `${icono(p.cat)}<small>Foto pendiente</small>`;
   $('#f-cat').textContent = nombreCat(p.cat);
-  $('#f-sku').textContent = p.sku;
   $('#f-title').textContent = p.nombre;
   $('#f-desc').textContent = 'Compatible con: ' + p.compat;
   $('#f-specs').innerHTML = [['Marca', p.marca], ...p.specs].map((s) => `<tr><th>${esc(s[0])}</th><td>${esc(s[1])}</td></tr>`).join('');
